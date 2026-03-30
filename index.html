@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06-03 籌碼音樂追蹤器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .crosshair-line {
+        stroke-width: 2;
+        stroke-dasharray: 6 4;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-950 p-6 text-slate-100">
+    <a class="text-cyan-400 hover:text-lime-400" href="index.html">← 返回課程表</a>
+    <div class="mx-auto mt-6 max-w-5xl space-y-6">
+      <header>
+        <h1 class="mb-2 text-2xl font-semibold">專案 06-03｜籌碼音樂追蹤器</h1>
+        <p class="text-sm text-slate-400">
+          利用攝影機追蹤
+          <span class="font-semibold text-red-300">紅色籌碼</span> 與
+          <span class="font-semibold text-yellow-200">黃色籌碼</span>，紅色控制
+          <span class="font-semibold text-cyan-300">播放／暫停</span>，黃色依垂直位置控制
+          <span class="font-semibold text-lime-300">音量</span>。畫面會自動產生準心鎖定兩種顏色。
+        </p>
+        <p class="mt-1 text-xs text-slate-500">
+          建議在光線充足、背景不要太多紅／黃色雜訊的環境下使用。可用下方按鈕或「選擇檔案」載入音樂。
+        </p>
+      </header>
+
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section>
+          <button
+            id="btn-start"
+            class="mb-3 rounded-xl border border-cyan-400/50 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200"
+          >
+            啟動攝影機
+          </button>
+          <p id="cam-status" class="mb-4 text-xs text-slate-400">尚未啟動。</p>
+
+          <div class="relative inline-block overflow-hidden rounded-xl border border-cyan-500/30">
+            <video id="video" class="hidden" playsinline muted></video>
+            <canvas id="canvas" class="max-h-[60vh] bg-black"></canvas>
+            <!-- SVG 準心疊在上層，透過 JS 更新座標 -->
+            <svg
+              id="crosshair-layer"
+              class="pointer-events-none absolute inset-0 h-full w-full"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              <!-- 紅色準心 -->
+              <g id="red-crosshair" class="opacity-0 transition-opacity duration-150">
+                <circle cx="50" cy="50" r="4" fill="none" stroke="#f97373" stroke-width="1.2" />
+                <line
+                  class="crosshair-line"
+                  x1="40"
+                  y1="50"
+                  x2="46"
+                  y2="50"
+                  stroke="#fca5a5"
+                />
+                <line
+                  class="crosshair-line"
+                  x1="54"
+                  y1="50"
+                  x2="60"
+                  y2="50"
+                  stroke="#fca5a5"
+                />
+                <line
+                  class="crosshair-line"
+                  x1="50"
+                  y1="40"
+                  x2="50"
+                  y2="46"
+                  stroke="#fca5a5"
+                />
+                <line
+                  class="crosshair-line"
+                  x1="50"
+                  y1="54"
+                  x2="50"
+                  y2="60"
+                  stroke="#fca5a5"
+                />
+              </g>
+              <!-- 黃色準心 -->
+              <g id="yellow-crosshair" class="opacity-0 transition-opacity duration-150">
+                <circle cx="50" cy="50" r="4" fill="none" stroke="#fde68a" stroke-width="1.2" />
+                <line
+                  class="crosshair-line"
+                  x1="40"
+                  y1="50"
+                  x2="46"
+                  y2="50"
+                  stroke="#fef3c7"
+                />
+                <line
+                  class="crosshair-line"
+                  x1="54"
+                  y1="50"
+                  x2="60"
+                  y2="50"
+                  stroke="#fef3c7"
+                />
+                <line
